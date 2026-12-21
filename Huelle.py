@@ -1,0 +1,128 @@
+# Huelle.py – Die Schale des Clusters (Schicht 9)
+# Wie ein Nussbaum: die Huelle umhuellt die Zellen, traegt Farben und
+# Fraktal der Entstehung, reift in Fertig-Stufen, bricht an den Fraktalen
+# auf und entlaesst die Zellen in das Wachstum. Danach arbeitet sie als
+# Schale weiter - bis sie bei erneuter Vollreife (Stufe 5) die Frage nach
+# einer Aenderung ihrer Funktion stellt. Das Wort gehoert dem Interactor.
+from config import *
+from Gate import _loggen, alarmfrage
+from Dialog import _interaktiv
+
+
+# ============================================================
+#  DIE HUELLE - Geburt, Reife, Bruch, Frage
+# ============================================================
+
+class Huelle:
+    def __init__(self, cluster, engine):
+        self.cluster = cluster
+        self.engine = engine
+
+        # Genesis - Farben und Fraktal der Entstehung
+        self.genesis = None                 # wird im ersten Schritt gefangen
+        self.geburt = engine.step_count
+
+        # Fertig-Stufen 1..5
+        self.stufe = 0                      # 0 = noch ohne Genesis
+        self.schritte = 0                   # Schritte in der aktuellen Stufe
+
+        # Leben der Huelle
+        self.braeche = 0                    # wie oft sie aufgebrochen ist
+        self.gefragt = False                # die Frage nach Aenderung kommt einmal
+        self.geaendert = False
+
+    def _name(self):
+        return f"Cluster {id(self.cluster) % 1000:03d}"
+
+    # ---------------------------------------------------------
+    # 1. Genesis fangen - die Huelle merkt sich, wie ihr Cluster entstand
+    # ---------------------------------------------------------
+    def _genesis_fangen(self):
+        c = self.cluster
+        self.genesis = {
+            "hue": c.hue_avg,
+            "varianz": c.varianz,
+            "harmonie": c.harmonie_avg,
+            "schritt": self.engine.step_count,
+            "fraktal": 1 + min(4, int(c.varianz / 20.0)),   # 1..5 - die Tiefe der Entstehung
+        }
+        print(f"[HUELLE] {self._name()} umhuellt - Genesis-Hue {c.hue_avg:.0f}, "
+              f"Fraktal-Tiefe {self.genesis['fraktal']}, Schritt {self.engine.step_count}")
+
+    # ---------------------------------------------------------
+    # 2. Reife - die Stufen der Fertigstellung
+    # ---------------------------------------------------------
+    def schritt(self):
+        if self.genesis is None:
+            self._genesis_fangen()
+            return
+        if self.geaendert:
+            return              # Genesis-Waechter: keine Reife mehr, nur Erinnerung
+
+        self.schritte += 1
+        if self.schritte < HUELLE_STUFE_SCHRITTE:
+            return
+        self.schritte = 0
+
+        # Die gegebene Aufgabe: Harmonie halten, Drift zuegeln
+        c = self.cluster
+        if c.harmonie_avg >= HUELLE_HARMONIE_MIN and c.drift_avg <= HUELLE_DRIFT_MAX:
+            self.stufe += 1
+        else:
+            self.stufe = max(1, self.stufe - 1)     # die Schale zieht sich zusammen
+            return
+
+        if self.stufe >= HUELLE_STUFEN:
+            self.stufe = HUELLE_STUFEN
+            if self.braeche == 0:
+                self._brechen()
+            elif not self.gefragt:
+                self._frage_stellen()
+
+    # ---------------------------------------------------------
+    # 3. Der Bruch - die Schale oeffnet sich an den Fraktalen
+    # ---------------------------------------------------------
+    def _brechen(self):
+        c = self.cluster
+        genesis_hue = self.genesis["hue"]
+
+        def abstand(z):
+            d = abs(z.hue - genesis_hue) % 360
+            return min(d, 360 - d)
+
+        # Die Zellen, die sich am weitesten von der Genesis-Farbe entfernt
+        # haben, werden zuerst entlassen - der Bruch folgt dem Fraktal.
+        schale = sorted(c.zellen[3:], key=abstand, reverse=True)
+        freigelassen = schale[:HUELLE_FREISETZUNG]
+        for z in freigelassen:
+            z.in_cluster = False
+            z.evolutionskeim = False
+            z.energy = min(1.0, z.energy * 2.0)     # die Haelfte zurueck, die der Fang nahm
+            z.drift = max(0.0, min(1.0, z.drift + 0.1 * self.genesis["fraktal"] / 5.0))
+        c.zellen = [z for z in c.zellen if z not in freigelassen]
+
+        self.braeche += 1
+        self.stufe = 1              # nach dem Bruch beginnt eine neue Reife
+        _loggen("huelle", "gebrochen", erlaubt=True)
+        print(f"[HUELLE] {self._name()} bricht an den Fraktalen auf - "
+              f"{len(freigelassen)} Zellen in das Wachstum entlassen")
+
+    # ---------------------------------------------------------
+    # 4. Die Frage - zweifache Reife verlangt ein Wort
+    # ---------------------------------------------------------
+    def _frage_stellen(self):
+        self.gefragt = True
+        _loggen("huelle", "frage", erlaubt=True)
+        if not _interaktiv():
+            print(f"[HUELLE] {self._name()} ist zweifach reif - die Frage nach "
+                  f"Aenderung wartet auf ein tty")
+            return
+        if alarmfrage(f"[HUELLE] {self._name()} hat zweifach gereift. "
+                      f"Soll ihre Funktion sich aendern? (j/n): "):
+            self.geaendert = True
+            self.cluster.funktion = "genesis-waechter"
+            _loggen("huelle", "geaendert", erlaubt=True)
+            print(f"[HUELLE] {self._name()} waechst nicht mehr - sie huetet ihre Genesis")
+        else:
+            _loggen("huelle", "abgelehnt", erlaubt=False)
+            print(f"[HUELLE] {self._name()} arbeitet weiter - das Nein des Interactors steht")

@@ -1,6 +1,7 @@
 import math
 # Cluster.py – Harmonische Aggregation zwischen Zelle und Ring
 from config import *
+from Huelle import Huelle
 
 class Cluster:
     def __init__(self, zellen, engine=None):
@@ -9,6 +10,13 @@ class Cluster:
 
         self.zellen = zellen
         self.engine = engine
+
+        # Die Funktion des Clusters - "huelle" bringt Zellen zur Reife,
+        # "genesis-waechter" huetet nur noch die Entstehung (Antwort des Interactors)
+        self.funktion = "huelle"
+
+        # Die Schale - Geburt, Reife, Bruch, Frage (Schicht 9)
+        self.huelle = Huelle(self, engine) if engine is not None else None
 
         # Aggregierte Werte (für Ring + Sphere)
         self.hue_avg = 0.0
@@ -50,6 +58,10 @@ class Cluster:
 
         # 1.2 Mutation anwenden
         self.mutation()
+
+        # 1.3 Die Huelle reift (Geburt, Bruch, Frage - Schicht 9)
+        if self.huelle is not None:
+            self.huelle.schritt()
 
     # ---------------------------------------------------------
     # 2. Clusterwerte berechnen
@@ -101,21 +113,24 @@ class Cluster:
             z.brightness += (1 - self.engine.harmonie_feld["global_harmonie"]) * 0.02
             z.clamp()
 
-        # Edger (Zelle 10)
-        edger = self.zellen[10]
-        freie = [z for z in self.engine.zellen if not z.in_cluster]
+        # Edger (Zelle 10) - nur solange die Funktion "huelle" lebt und
+        # genug Schale da ist (nach dem Bruch waechst sie erst wieder);
+        # ein Genesis-Waechter (Antwort des Interactors) zieht keine neuen Zellen
+        if self.funktion != "genesis-waechter" and len(self.zellen) > 10:
+            edger = self.zellen[10]
+            freie = [z for z in self.engine.zellen if not z.in_cluster]
 
-        for f in freie:
-            if abs(f.hue - edger.hue) < 20 and f.drift > 0.3:
-                f.in_cluster = True
-                self.zellen.append(f)
-                f.energy *= 0.5
-                f.drift *= 0.3
-                f.harmonie = 1.0
+            for f in freie:
+                if abs(f.hue - edger.hue) < 20 and f.drift > 0.3:
+                    f.in_cluster = True
+                    self.zellen.append(f)
+                    f.energy *= 0.5
+                    f.drift *= 0.3
+                    f.harmonie = 1.0
 
-                # Cluster bleibt bei 11 Zellen
-                if len(self.zellen) > 11:
-                    self.zellen = self.zellen[-11:]
+                    # Cluster bleibt bei 11 Zellen
+                    if len(self.zellen) > 11:
+                        self.zellen = self.zellen[-11:]
 
     # ---------------------------------------------------------
     # 5. Ausgabe für Ring
