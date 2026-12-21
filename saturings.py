@@ -79,6 +79,10 @@ def build_world(engine: Engine):
             chunk = engine.zellen[i:i+CLUSTER_SIZE]
             if len(chunk) == CLUSTER_SIZE:
                 engine.cluster.append(Cluster(chunk, engine=engine))
+                # Die ersten Schalen banden ihre Zellen bei der Geburt der Welt
+                for z in chunk:
+                    z.in_cluster = True
+                    z.bindungsschritt = 1
 
     # Ebene 3: Ring
     engine.ringe = []

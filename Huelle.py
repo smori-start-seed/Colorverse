@@ -84,21 +84,33 @@ class Huelle:
     # ---------------------------------------------------------
     def _brechen(self):
         c = self.cluster
-        genesis_hue = self.genesis["hue"]
+        jetzt = self.engine.step_count
 
-        def abstand(z):
-            d = abs(z.hue - genesis_hue) % 360
-            return min(d, 360 - d)
+        # Halbwertzeit entscheidet, nicht ein starres Muster: reif ist, wer
+        # drei Bindungs-Halbwertzeiten in der Schale lebte; die aelteste
+        # Bindung geht zuerst. Die Schale bleibt lebenfaehig: Kern (3)
+        # und eine Zelle gehen nie.
+        reife = sorted(
+            (z for z in c.zellen[3:] if z.reifegrad >= HUELLE_REIFE_GRENZE),
+            key=lambda z: jetzt - z.bindungsschritt,
+            reverse=True,
+        )
+        freigabe = max(0, len(c.zellen) - 4)
+        freigelassen = reife[:freigabe]
+        if not freigelassen:
+            return False            # noch niemand ist reif - die Schale haelt
 
-        # Die Zellen, die sich am weitesten von der Genesis-Farbe entfernt
-        # haben, werden zuerst entlassen - der Bruch folgt dem Fraktal.
-        schale = sorted(c.zellen[3:], key=abstand, reverse=True)
-        freigelassen = schale[:HUELLE_FREISETZUNG]
         for z in freigelassen:
+            z.vergangenheit_ergaenzen("entlassen", round(z.reifegrad, 3))
             z.in_cluster = False
             z.evolutionskeim = False
             z.energy = min(1.0, z.energy * 2.0)     # die Haelfte zurueck, die der Fang nahm
             z.drift = max(0.0, min(1.0, z.drift + 0.1 * self.genesis["fraktal"] / 5.0))
+            z.unruhe = 1.0          # frisch entlassen: erst traeumen, dann binden
+            z.ruhe = HUELLE_TRAUM_SCHRITTE
+            z.reifegrad = 0.0
+            z.halbwert_marken = 0
+            z.bindungsschritt = 0
         c.zellen = [z for z in c.zellen if z not in freigelassen]
 
         self.braeche += 1
@@ -106,6 +118,7 @@ class Huelle:
         _loggen("huelle", "gebrochen", erlaubt=True)
         print(f"[HUELLE] {self._name()} bricht an den Fraktalen auf - "
               f"{len(freigelassen)} Zellen in das Wachstum entlassen")
+        return True
 
     # ---------------------------------------------------------
     # 4. Die Frage - zweifache Reife verlangt ein Wort

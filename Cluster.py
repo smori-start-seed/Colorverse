@@ -59,7 +59,19 @@ class Cluster:
         # 1.2 Mutation anwenden
         self.mutation()
 
-        # 1.3 Die Huelle reift (Geburt, Bruch, Frage - Schicht 9)
+        # 1.3 Reifegrad waechst mit der Halbwertzeit der Bindung (Schicht 9b)
+        if self.engine is not None:
+            halbwert = max(1, HUELLE_HALBWERTZEIT)
+            for z in self.zellen:
+                if z.in_cluster and z.bindungsschritt:
+                    halbwerte = (self.engine.step_count - z.bindungsschritt) / halbwert
+                    z.reifegrad = 1.0 - 0.5 ** halbwerte
+                    marke = int(halbwerte)
+                    if marke > z.halbwert_marken:
+                        z.halbwert_marken = marke
+                        z.vergangenheit_ergaenzen("reife", marke)
+
+        # 1.4 Die Huelle reift (Geburt, Bruch, Frage - Schicht 9)
         if self.huelle is not None:
             self.huelle.schritt()
 
@@ -121,8 +133,14 @@ class Cluster:
             freie = [z for z in self.engine.zellen if not z.in_cluster]
 
             for f in freie:
-                if abs(f.hue - edger.hue) < 20 and f.drift > 0.3:
+                # Die Zelle bindet sich, wenn sie bereit ist (Halbwertzeit der
+                # Unruhe) - die Schale bietet, die Zelle entscheidet (Schicht 9b)
+                if abs(f.hue - edger.hue) < 20 and f.drift > 0.3 and f.unruhe <= 0.5 and f.ruhe == 0:
                     f.in_cluster = True
+                    f.bindungsschritt = self.engine.step_count
+                    f.reifegrad = 0.0
+                    f.halbwert_marken = 0
+                    f.vergangenheit_ergaenzen("gebunden")
                     self.zellen.append(f)
                     f.energy *= 0.5
                     f.drift *= 0.3

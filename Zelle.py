@@ -29,6 +29,19 @@ class Zelle:
         # Evolutionskeim
         self.evolutionskeim = False
 
+        # Halbwertzeit-Leben (Schicht 9b)
+        self.unruhe = 1.0           # Bereitschaft - zerfaellt mit Halbwertzeit, der Traum beschleunigt
+        self.ruhe = 0               # Traum-Ruhezeit nach dem Bruch
+        self.reifegrad = 0.0        # 1 - 0.5^(gebundene Halbwertzeiten)
+        self.bindungsschritt = 0    # wann sich die Zelle an die Schale band
+        self.halbwert_marken = 0    # wie viele Halbwertzeiten sie schon lebte
+        self.vergangenheit = []     # Zellenhistorie: [(ereignis, wert), ...]
+
+    def vergangenheit_ergaenzen(self, ereignis, wert=None):
+        self.vergangenheit.append((ereignis, wert) if wert is not None else (ereignis,))
+        if len(self.vergangenheit) > HUELLE_HISTORIE_TIEFE:
+            self.vergangenheit = self.vergangenheit[-HUELLE_HISTORIE_TIEFE:]
+
     def clamp(self):
         self.hue %= 360
         self.saturation = max(0, min(1, self.saturation))
@@ -102,6 +115,16 @@ class Zelle:
         self.clamp()
 
     def update(self):
+        # Halbwertzeit der Unruhe - der Traum laesst sie schneller zerfallen
+        if not self.in_cluster:
+            faktor = 0.5 ** (1.0 / max(1, HUELLE_HALBWERTZEIT))
+            if self.ruhe > 0:
+                self.ruhe -= 1
+                faktor *= 0.5 ** (1.0 / max(1, HUELLE_HALBWERTZEIT))
+                if self.ruhe == 0:
+                    self.vergangenheit_ergaenzen("traum_ende")
+            self.unruhe *= faktor
+
         if self.hex:
             self.hex.apply(self)
             if DEBUG_ZELLE:
