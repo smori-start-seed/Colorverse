@@ -196,3 +196,14 @@ BODEN_DATEISYSTEM = "ext4"                  # der Boden, in den gepflanzt wird
 BODEN_PYTHON_URL = "https://github.com/astral-sh/python-build-standalone/releases/download/20241016/cpython-3.12.7+20241016-x86_64-unknown-linux-gnu-install_only.tar.gz"
 BODEN_INITRAMFS_ORDNER = "initramfs_wurzel" # Wurzel des frisch geborenen Systems
 
+
+# ------------------------------------------------------------
+# 18) HUELLE - die Schale des Clusters (Nussbaum)
+# ------------------------------------------------------------
+
+HUELLE_STUFEN = 5            # Fertig-Stufen der Huelle
+HUELLE_STUFE_SCHRITTE = 40   # Schritte pro Stufe
+HUELLE_HARMONIE_MIN = 0.70   # die gegebene Aufgabe: Harmonie halten
+HUELLE_DRIFT_MAX = 0.35      # ... und Drift zuegeln
+HUELLE_FREISETZUNG = 3       # Zellen, die der Bruch in das Wachstum entlaesst
+
