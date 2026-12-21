@@ -205,5 +205,8 @@ HUELLE_STUFEN = 5            # Fertig-Stufen der Huelle
 HUELLE_STUFE_SCHRITTE = 40   # Schritte pro Stufe
 HUELLE_HARMONIE_MIN = 0.70   # die gegebene Aufgabe: Harmonie halten
 HUELLE_DRIFT_MAX = 0.35      # ... und Drift zuegeln
-HUELLE_FREISETZUNG = 3       # Zellen, die der Bruch in das Wachstum entlaesst
+HUELLE_HALBWERTZEIT = 20    # Schritte, in denen die Haelfte zerfaellt (Unruhe, Bindung)
+HUELLE_REIFE_GRENZE = 0.875 # 3 Bindungs-Halbwertzeiten - eine Zelle ist reif zum Gehen
+HUELLE_TRAUM_SCHRITTE = 20  # Ruhezeit nach dem Bruch - die Zelle traeumt
+HUELLE_HISTORIE_TIEFE = 12  # wie viel Vergangenheit eine Zelle mittraegt
 

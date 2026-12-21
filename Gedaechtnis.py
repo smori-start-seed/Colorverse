@@ -68,6 +68,12 @@ def _zustand(engine):
                 "harmonie": z.harmonie,
                 "in_cluster": z.in_cluster,
                 "evolutionskeim": z.evolutionskeim,
+                "unruhe": z.unruhe,
+                "ruhe": z.ruhe,
+                "reifegrad": z.reifegrad,
+                "bindungsschritt": z.bindungsschritt,
+                "halbwert_marken": z.halbwert_marken,
+                "vergangenheit": z.vergangenheit,
             }
             for z in engine.zellen
         ],
@@ -123,6 +129,12 @@ def laden(engine):
         z.harmonie = snap["harmonie"]
         z.in_cluster = snap["in_cluster"]
         z.evolutionskeim = snap["evolutionskeim"]
+        z.unruhe = snap.get("unruhe", 1.0)
+        z.ruhe = snap.get("ruhe", 0)
+        z.reifegrad = snap.get("reifegrad", 0.0)
+        z.bindungsschritt = snap.get("bindungsschritt", 0)
+        z.halbwert_marken = snap.get("halbwert_marken", 0)
+        z.vergangenheit = [tuple(e) for e in snap.get("vergangenheit", [])]
 
     engine.harmonie_feld.update(zustand["feld"])
     engine.step_count = zustand["schritt"]
