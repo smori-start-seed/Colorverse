@@ -20,6 +20,10 @@ ENABLE_UNIVERSE = True         # Ebene 6: UniverseNode (Aggregat)
 # ------------------------------------------------------------
 
 WORLD_SIZE = 1000              # Anzahl der Zellen im Colorverse
+                               # 90 Schalen x 11 = 990 gebundene Zellen; der
+                               # Rest (10-11) sind die gesicherten freien
+                               # Radikale - bewusst ungebunden, die Reserve
+                               # der Evolution (kein Rundungsfehler)
 CLUSTER_SIZE = 11              # Zellen pro Cluster (harmonisch)
 RING_COUNT = 1                 # Anzahl der Ringe (meist 1)
 
