@@ -83,6 +83,12 @@ def build_world(engine: Engine):
                 for z in chunk:
                     z.in_cluster = True
                     z.bindungsschritt = 1
+        # Was nicht in eine volle Schale passte, bleibt frei: die letzten
+        # 10-11 Zellen sind die gesicherten freien Radikale - ungebunden,
+        # ohne Script, die Reserve der Evolution. So war es gedacht.
+        frei = [z for z in engine.zellen if not z.in_cluster]
+        print(f"[WELT] {len(engine.cluster)} Schalen umhuellt, "
+              f"{len(frei)} freie Radikale wandern ungebunden")
 
     # Ebene 3: Ring
     engine.ringe = []
