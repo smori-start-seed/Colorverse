@@ -209,6 +209,8 @@ HUELLE_HALBWERTZEIT = 20    # Schritte, in denen die Haelfte zerfaellt (Unruhe, 
 HUELLE_REIFE_GRENZE = 0.875 # 3 Bindungs-Halbwertzeiten - eine Zelle ist reif zum Gehen
 HUELLE_TRAUM_SCHRITTE = 20  # Ruhezeit nach dem Bruch - die Zelle traeumt
 HUELLE_HISTORIE_TIEFE = 12  # wie viel Vergangenheit eine Zelle mittraegt
+HUELLE_SYSTEM_HARMONIE = 0.60  # aufs System eingestellt: eigene Harmonie darueber
+HUELLE_USER_HUE_ABSTAND = 45   # auf den User eingestellt: Farb-Abstand zu seiner Wurzel
 
 
 # ------------------------------------------------------------

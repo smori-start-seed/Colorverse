@@ -37,6 +37,10 @@ class Zelle:
         self.halbwert_marken = 0    # wie viele Halbwertzeiten sie schon lebte
         self.vergangenheit = []     # Zellenhistorie: [(ereignis, wert), ...]
 
+        # Script der Schale (Schicht 11) - die Huelle wird zum Script
+        # jeder Zelle; daraus regenerieren entlassene Zellen neue Zellen
+        self.script = None
+
     def vergangenheit_ergaenzen(self, ereignis, wert=None):
         self.vergangenheit.append((ereignis, wert) if wert is not None else (ereignis,))
         if len(self.vergangenheit) > HUELLE_HISTORIE_TIEFE:

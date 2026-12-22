@@ -7,6 +7,7 @@
 from config import *
 from Gate import _loggen, alarmfrage
 from Dialog import _interaktiv
+from HwScan import user_hue
 import Archiv
 
 
@@ -49,6 +50,17 @@ class Huelle:
         }
         print(f"[HUELLE] {self._name()} umhuellt - Genesis-Hue {c.hue_avg:.0f}, "
               f"Fraktal-Tiefe {self.genesis['fraktal']}, Schritt {self.engine.step_count}")
+
+        # Schicht 11: die Huelle wird zum Script jeder Zelle des Clusters
+        for z in c.zellen:
+            z.script = dict(self.genesis)
+
+        # Erbt die junge Schale? Ihre Zellen tragen ein fremdes Script.
+        elternteil = next((z.script for z in c.zellen
+                           if z.script and z.script is not self.genesis), None)
+        if elternteil is not None:
+            print(f"[HUELLE] {self._name()} entspringt einem Script "
+                  f"(Eltern-Fraktal {elternteil.get('fraktal')}) - die Linie lebt weiter")
 
         # Der Himmel ueber der Geburt: die junge Schale sucht ihre Sippe
         sippe = Archiv.verwandte(self.genesis)
@@ -108,10 +120,10 @@ class Huelle:
         if not freigelassen:
             return False            # noch niemand ist reif - die Schale haelt
 
+        wurzel = user_hue()
         for z in freigelassen:
             z.vergangenheit_ergaenzen("entlassen", round(z.reifegrad, 3))
             z.in_cluster = False
-            z.evolutionskeim = False
             z.energy = min(1.0, z.energy * 2.0)     # die Haelfte zurueck, die der Fang nahm
             z.drift = max(0.0, min(1.0, z.drift + 0.1 * self.genesis["fraktal"] / 5.0))
             z.unruhe = 1.0          # frisch entlassen: erst traeumen, dann binden
@@ -119,6 +131,16 @@ class Huelle:
             z.reifegrad = 0.0
             z.halbwert_marken = 0
             z.bindungsschritt = 0
+
+            # Schicht 11: jede entlassene Zelle traegt das Script der Schale.
+            # Voll reif ist, wer bestens auf das Gesamtsystem UND auf den
+            # User eingestellt ist - nur solche Zellen regenerieren neue
+            # Zellen (Evolutionskeim), die anderen traeumen und kehren
+            # wieder oder wandern.
+            z.script = dict(self.genesis)
+            abstand = ((z.hue - wurzel + 180.0) % 360.0) - 180.0 if wurzel is not None else 0.0
+            z.evolutionskeim = (z.harmonie >= HUELLE_SYSTEM_HARMONIE
+                                and abs(abstand) <= HUELLE_USER_HUE_ABSTAND)
         c.zellen = [z for z in c.zellen if z not in freigelassen]
 
         self.braeche += 1

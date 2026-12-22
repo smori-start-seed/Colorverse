@@ -86,6 +86,15 @@ def individualitaet():
     return abweichung()
 
 
+def user_hue():
+    """Die Farbe des Interactors - derselbe Versatz, den samen() der Welt
+    einpraegt. Eine Zelle ist auf den User eingestellt, wenn ihre Farbe
+    nahe an dieser Wurzel lebt. Ohne HW-Scan gibt es keinen Abstand."""
+    if not ENABLE_HWSCAN:
+        return None
+    return (int(individualitaet() * 360.0)) % 360
+
+
 # ============================================================
 #  SIGNATUR & SAMEN
 # ============================================================

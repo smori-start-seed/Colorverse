@@ -75,6 +75,7 @@ def _zustand(engine):
                 "bindungsschritt": z.bindungsschritt,
                 "halbwert_marken": z.halbwert_marken,
                 "vergangenheit": z.vergangenheit,
+                "script": z.script,
             }
             for z in engine.zellen
         ],
@@ -152,6 +153,7 @@ def laden(engine):
         z.bindungsschritt = snap.get("bindungsschritt", 0)
         z.halbwert_marken = snap.get("halbwert_marken", 0)
         z.vergangenheit = [tuple(e) for e in snap.get("vergangenheit", [])]
+        z.script = snap.get("script")
 
     engine.harmonie_feld.update(zustand["feld"])
     engine.step_count = zustand["schritt"]
