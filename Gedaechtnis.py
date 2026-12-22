@@ -55,6 +55,7 @@ def _entschluesseln(paket):
 # ============================================================
 
 def _zustand(engine):
+    zellen_index = {id(z): i for i, z in enumerate(engine.zellen)}
     return {
         "schritt": engine.step_count,
         "feld": dict(engine.harmonie_feld),
@@ -76,6 +77,22 @@ def _zustand(engine):
                 "vergangenheit": z.vergangenheit,
             }
             for z in engine.zellen
+        ],
+        # Schicht 9: die Huellen erinnern ihren Ursprung (Genesis, Reife, Braeuche)
+        "huellen": [
+            {
+                "mitglieder": sorted(zellen_index[id(z)] for z in c.zellen),
+                "genesis": c.huelle.genesis,
+                "geburt": c.huelle.geburt,
+                "stufe": c.huelle.stufe,
+                "schritte": c.huelle.schritte,
+                "braeche": c.huelle.braeche,
+                "gefragt": c.huelle.gefragt,
+                "geaendert": c.huelle.geaendert,
+                "funktion": c.funktion,
+            }
+            for c in engine.cluster
+            if c.huelle is not None and c.huelle.genesis is not None
         ],
     }
 
@@ -138,4 +155,28 @@ def laden(engine):
 
     engine.harmonie_feld.update(zustand["feld"])
     engine.step_count = zustand["schritt"]
+
+    # Schicht 9: die Huellen finden ihre Erinnerung - der Ursprung wandert
+    # mit dem Gedaechnis mit, die Schale faengt keine neue Genesis.
+    erinnerte = {
+        tuple(h["mitglieder"]): h
+        for h in zustand.get("huellen", [])
+    }
+    if erinnerte:
+        zellen_index = {id(z): i for i, z in enumerate(engine.zellen)}
+        for c in engine.cluster:
+            if c.huelle is None:
+                continue
+            schluessel = tuple(sorted(zellen_index[id(z)] for z in c.zellen))
+            h = erinnerte.get(schluessel)
+            if h is None:
+                continue
+            c.huelle.genesis = h.get("genesis")
+            c.huelle.geburt = h.get("geburt", engine.step_count)
+            c.huelle.stufe = h.get("stufe", 0)
+            c.huelle.schritte = h.get("schritte", 0)
+            c.huelle.braeche = h.get("braeche", 0)
+            c.huelle.gefragt = h.get("gefragt", False)
+            c.huelle.geaendert = h.get("geaendert", False)
+            c.funktion = h.get("funktion", "huelle")
     return True
