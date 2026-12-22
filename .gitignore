@@ -1,39 +1,17 @@
-# Python
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual environments
-.env
-.venv
-env/
-venv/
-ENV/
-
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-*~
-
-# OS
-.DS_Store
-Thumbs.db
+*.pyc
+colorverse_geist.bin
+colorverse_geist.tmp
+vereinbarungen.json
+vereinbarungen.tmp
+gate_log.json
+klang.wav
+eingang.json
+ausgang.json
+geburtsakt.bin
+bootsatz/
+bootsatz.iso
+initramfs_wurzel/
+boot.log
+boot.fertig
+cpython_install_only.tar.gz

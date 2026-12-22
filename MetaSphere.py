@@ -1,31 +1,12 @@
-# MetaSphere.py – Colorverse MetaSphere Unit (Optimized)
-# Fixed: Removed debug prints
+# MetaSphere.py – Harmonische Aggregation der Sphere-Ebene
 from config import *
 
-
 class MetaSphere:
-    """
-    MetaSphere of Spheres.
-    
-    Top-level aggregation unit that collects and averages values from all Spheres.
-    Provides the final color and metric values for the UniverseNode.
-    
-    Attributes:
-        spheren: List of Sphere objects
-        hue_avg, sat_avg, bri_avg: Average color values
-        energy_avg, harmonie_avg, drift_avg: Average meta values
-    """
-    
     def __init__(self, spheren_liste):
-        """
-        Initialize a MetaSphere with a list of Spheres.
-        
-        Args:
-            spheren_liste: List of Sphere objects
-        """
+        # Liste von Spheres (meist 1)
         self.spheren = spheren_liste
 
-        # Aggregated values
+        # Aggregierte Meta-Werte
         self.hue_avg = 0.3
         self.sat_avg = 0.2
         self.bri_avg = 0.4
@@ -34,28 +15,25 @@ class MetaSphere:
         self.harmonie_avg = 0.4
         self.drift_avg = 0.3
 
+    # ---------------------------------------------------------
+    # 1. Öffentliche Update-Methode
+    # ---------------------------------------------------------
     def update(self):
-        """Update the MetaSphere by updating all spheres and aggregating values."""
         self.update_metasphere()
 
+    # ---------------------------------------------------------
+    # 2. MetaSphere-Update: Meta-Werte aggregieren
+    #    (Spheres wurden bereits von der Engine aktualisiert)
+    # ---------------------------------------------------------
     def update_metasphere(self):
-        """
-        Core MetaSphere update:
-        1. Update all spheres
-        2. Aggregate all values
-        """
-        # Update all spheres
-        for s in self.spheren:
-            s.update()
 
-        # Aggregate all values
+        # 2.1 Meta-Werte aggregieren
         self.berechne_metasphere()
 
+    # ---------------------------------------------------------
+    # 3. Aggregation der Sphere-Werte
+    # ---------------------------------------------------------
     def berechne_metasphere(self):
-        """
-        Aggregate all values from all spheres.
-        If no spheres, values remain at their initial defaults.
-        """
         if not self.spheren:
             return
 
@@ -75,7 +53,7 @@ class MetaSphere:
             harmonies.append(s.harmonie_avg)
             drifts.append(s.drift_avg)
 
-        # Calculate averages
+        # Durchschnittswerte
         self.hue_avg = sum(hues) / len(hues)
         self.sat_avg = sum(sats) / len(sats)
         self.bri_avg = sum(bris) / len(bris)
@@ -84,11 +62,10 @@ class MetaSphere:
         self.harmonie_avg = sum(harmonies) / len(harmonies)
         self.drift_avg = sum(drifts) / len(drifts)
 
+    # ---------------------------------------------------------
+    # 4. Ausgabe für UniverseNode
+    # ---------------------------------------------------------
     def get_meta(self):
-        """
-        Return all meta values as a dictionary.
-        Used by UniverseNode for global state assessment.
-        """
         return {
             "hue": self.hue_avg,
             "sat": self.sat_avg,
@@ -97,7 +74,6 @@ class MetaSphere:
             "harmonie": self.harmonie_avg,
             "drift": self.drift_avg
         }
-
     def get_farbsatz(self):
-        """Return the aggregated color set for UniverseNode."""
         return (self.hue_avg, self.sat_avg, self.bri_avg)
+

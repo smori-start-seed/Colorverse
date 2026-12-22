@@ -4,6 +4,13 @@
 
 **Colorverse** is a multi-layered cellular simulation system written in Python, themed around a cosmic/astronomical aesthetic. It models emergent behavior through a 6-level hierarchy where simple cell-level rules propagate upward to create complex global patterns.
 
+On top of this world live the **FARB-OS layers** (Farbsprachen-Betriebssystem): memory
+(`Gedaechtnis.py`), consent gate (`Gate.py`), shadow tribunal (`Schatten.py`), senses
+(`Terminal.py`, `Klang.py`), hardware individuality (`HwScan.py`), EMACK organ (`Emack.py`),
+dialog (`Dialog.py`), birth watch (`installation.py`), cluster hulls (`Huelle.py`) and the
+bootstrap ground (`Keim.py`, `Bootsatz.py`, `Boden.py`). The world below does not know them -
+they only read and, with consent, modulate it.
+
 ---
 
 ## 🏗️ Architecture
@@ -32,8 +39,9 @@ Each level **aggregates** the properties of the level below it, and the **Saturn
 
 ```
 Colorverse/
-├── config.py              # Central configuration
-├── main.py                # Main entry point (replaces saturings.py)
+├── config.py              # Central configuration (Sektionen 1-18)
+├── farb_os.py             # Main entry point (FARB-OS loop)
+├── saturings.py           # World construction (build_world)
 ├── engine.py              # Evolution engine (main loop)
 ├── Zelle.py               # Cell unit (Level 1)
 ├── Cluster.py             # Cluster unit (Level 2)
@@ -42,6 +50,17 @@ Colorverse/
 ├── MetaSphere.py          # MetaSphere unit (Level 5)
 ├── UniverseNode.py        # UniverseNode (Level 6)
 ├── saturn_hexagon_core.py # Rule kernel (orbital mechanics)
+├── Gedaechtnis.py         # Memory (encrypted save/load)
+├── Gate.py                # Consent gate (ledger + log)
+├── Schatten.py            # Shadow tribunal (simulate before acting)
+├── Terminal.py            # ANSI color rendering
+├── Klang.py               # Audio rendering (WAV)
+├── HwScan.py              # Hardware scan / individuality
+├── Emack.py               # EMACK organ (gated pulse)
+├── Dialog.py              # Dialog (impulses through the gate)
+├── installation.py        # Birth act + watch (wache)
+├── Huelle.py              # Cluster hull (genesis, ripening)
+├── Keim.py / Bootsatz.py / Boden.py  # Bootstrap ground
 ├── DOCUMENTATION.md       # This file
 └── README.md              # Project overview
 ```
@@ -126,13 +145,13 @@ The atomic unit of Colorverse. Each cell has:
 - `clamp()`: Clamp all values to valid ranges
 - `berechne_drift()`: Calculate drift as average hue difference to neighbors
 - `berechne_harmonie()`: Calculate harmony as 1 - normalized hue variance
-- `failsafe()`: Safety mechanism to prevent extreme states (resets to safe middle values)
+- `notfall()`: Safety mechanism - pulls hue toward the neighbors and keeps a floor of Lebensfreude (the world never dies into black)
 - `stabilisierung()`: Stabilize properties based on neighbors
 - `update()`: Main update cycle
 
 **Key Fixes:**
-- ✅ Sanfter failsafe (resets to middle values, not 0)
-- ✅ Removed debug prints
+- ✅ Sanfter notfall (zieht Richtung Nachbarn statt auf 0)
+- ✅ Debug prints only behind DEBUG_ZELLE
 - ✅ Improved stability
 
 ---
@@ -325,21 +344,16 @@ The main evolution engine that drives the simulation forward.
 
 ---
 
-### Main Entry Point
+### World Construction and Main Entry Point
 
-**File:** `main.py` (replaces `saturings.py`)
+**Files:** `saturings.py` (world construction) and `farb_os.py` (FARB-OS loop)
 
-**Functions:**
+**Functions (saturings.py):**
 - `set_initial_hex_neighbors(zellen)`: Set initial hexagonal neighbors
-- `build_world(engine)`: Build complete world with all layers
-- `print_debug_info(engine, step_count)`: Print comprehensive debug output
-- `main(steps, delay)`: Main simulation loop
+- `build_world(engine)`: Build complete world with all layers, bottom-up
 
-**Key Fixes:**
-- ✅ Removed dead code (MicroHexagon)
-- ✅ Corrected initialization order
-- ✅ Improved debug output
-- ✅ Better error handling
+**Functions (farb_os.py):**
+- `main()`: Birth watch, memory, world loop (senses, EMACK pulse, dialog, snapshot)
 
 ---
 
@@ -348,14 +362,14 @@ The main evolution engine that drives the simulation forward.
 ### Basic Usage
 
 ```bash
-# Run with default settings (infinite, 0.05s delay)
-python main.py
+# Run the FARB-OS loop (birth watch, senses, gate)
+python farb_os.py
 
-# Run for 100 steps with 0.01s delay
-python main.py 100 0.01
+# Run only the world evolution for 100 steps
+python -c "from engine import Engine; from saturings import build_world; e = Engine(); build_world(e); [e.step() for _ in range(100)]"
 ```
 
-Or modify `main.py`:
+Or modify `farb_os.py` / `config.py` directly.
 
 ```python
 if __name__ == "__main__":
@@ -425,7 +439,7 @@ This optimized version fixes all critical bugs from the original code:
 
 ### 5. ✅ Harsh Failsafe
 **Problem:** Failsafe reset cells to 0, killing the simulation.
-**Fix:** Failsafe now resets to safe middle values (hue=random, sat=0.5, bri=0.5, etc.).
+**Fix:** `notfall()` now pulls hue toward the neighbors and keeps a floor of Lebensfreude - the world recovers instead of dying.
 
 ### 6. ✅ Multiple Harmony Field Updates
 **Problem:** harmony_feld was updated multiple times per step.
