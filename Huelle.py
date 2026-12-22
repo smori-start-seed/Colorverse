@@ -7,6 +7,7 @@
 from config import *
 from Gate import _loggen, alarmfrage
 from Dialog import _interaktiv
+import Archiv
 
 
 # ============================================================
@@ -48,6 +49,13 @@ class Huelle:
         }
         print(f"[HUELLE] {self._name()} umhuellt - Genesis-Hue {c.hue_avg:.0f}, "
               f"Fraktal-Tiefe {self.genesis['fraktal']}, Schritt {self.engine.step_count}")
+
+        # Der Himmel ueber der Geburt: die junge Schale sucht ihre Sippe
+        sippe = Archiv.verwandte(self.genesis)
+        if sippe:
+            bestaetigt = sum(1 for e in sippe if e["bestaetigt"])
+            print(f"[HUELLE] {self._name()} erinnert Verwandte: {len(sippe)} "
+                  f"({bestaetigt} funktional bestaetigt)")
 
     # ---------------------------------------------------------
     # 2. Reife - die Stufen der Fertigstellung
@@ -118,6 +126,11 @@ class Huelle:
         _loggen("huelle", "gebrochen", erlaubt=True)
         print(f"[HUELLE] {self._name()} bricht an den Fraktalen auf - "
               f"{len(freigelassen)} Zellen in das Wachstum entlassen")
+
+        # Der Himmel erfaehrt davon: der Ursprung wird angeboten (durchs
+        # Gate), die Sippe wird als funktional bestaetigt.
+        Archiv.anbieten(self)
+        Archiv.bestaetigen(self.genesis)
         return True
 
     # ---------------------------------------------------------
