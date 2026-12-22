@@ -210,3 +210,13 @@ HUELLE_REIFE_GRENZE = 0.875 # 3 Bindungs-Halbwertzeiten - eine Zelle ist reif zu
 HUELLE_TRAUM_SCHRITTE = 20  # Ruhezeit nach dem Bruch - die Zelle traeumt
 HUELLE_HISTORIE_TIEFE = 12  # wie viel Vergangenheit eine Zelle mittraegt
 
+
+# ------------------------------------------------------------
+# 19) ARCHIV - der Himmel der Schalen (SETI-Bildschirmschoner)
+# ------------------------------------------------------------
+
+ARCHIV_DATEI = "huellen_archiv.jsonl"  # eine Datei, ein Himmel (JSONL, append-only)
+ARCHIV_KANAL = "huellen-archiv"        # das Gate wacht: kein Ursprung ohne Wort
+ARCHIV_KONSENS = 2                     # Stimmen, bis ein Ursprung als funktional bestaetigt gilt
+ARCHIV_VERWANDT_HUE = 30               # Farb-Abstand, in dem Schalen Sippe sind
+
