@@ -156,6 +156,11 @@ class Engine:
                     z.energy *= 0.5
                     z.drift *= 0.2
                     z.harmonie = 1.0
+                    z.bindungsschritt = self.step_count
+                    z.reifegrad = 0.0
+                    z.halbwert_marken = 0
+                    z.unruhe = 1.0
+                    z.vergangenheit_ergaenzen("gebunden")
 
                 self.harmonie_feld["stoerimpulse"] *= 0.5
 
