@@ -238,3 +238,12 @@ ORBITALE_ANZAHL = 720            # Adressraum: ein Ort je 0.5 Grad Farbe
 ORBITAL_GESCHWINDIGKEIT = 0.015  # Bahn-Geschwindigkeit der Traeger
 ORBITAL_KOPPLUNG = 0.02          # Gravitation des Weltzentrums
 ORBITAL_DECKUNG_TOLERANZ = 15.0  # Grad, in dem die Dreiecke deckungsgleich sind
+
+# ------------------------------------------------------------
+# 21) TA UFE - Schicht 13: der Interactor spricht Namen zu
+#     Das Nomen einer Schale ist ihr Grundwort (aus der Genesis-
+#     Farbe abgeleitet). Der Taufname kommt durch dieses Gate -
+#     Namen sind Vertraege, nicht Ableitungen.
+# ------------------------------------------------------------
+
+TAUFE_KANAL = "taufe"    # das Gate wacht: kein Name ohne Zustimmung

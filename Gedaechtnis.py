@@ -95,6 +95,9 @@ def _zustand(engine):
             for c in engine.cluster
             if c.huelle is not None and c.huelle.genesis is not None
         ],
+        # Schicht 13: der Absatz wohnt in der Welt - Programme wandern
+        # mit dem Gedaechtnis (Wort -> Folge von Verben)
+        "programme": dict(getattr(engine, "programme", {}) or {}),
     }
 
 
@@ -157,6 +160,7 @@ def laden(engine):
 
     engine.harmonie_feld.update(zustand["feld"])
     engine.step_count = zustand["schritt"]
+    engine.programme = dict(zustand.get("programme", {}))
 
     # Schicht 9: die Huellen finden ihre Erinnerung - der Ursprung wandert
     # mit dem Gedaechnis mit, die Schale faengt keine neue Genesis.
