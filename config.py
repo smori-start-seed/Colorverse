@@ -226,3 +226,15 @@ ARCHIV_KANAL = "huellen-archiv"        # das Gate wacht: kein Ursprung ohne Wort
 ARCHIV_KONSENS = 2                     # Stimmen, bis ein Ursprung als funktional bestaetigt gilt
 ARCHIV_VERWANDT_HUE = 30               # Farb-Abstand, in dem Schalen Sippe sind
 
+# ------------------------------------------------------------
+# 20) ORBITALE - Schicht 12: die 720 werden physisch
+#     Eine Zelle spricht ihr eigenes Orbital: die Farbe waehlt den
+#     Ort (0.5 Grad je Orbital), das Orbital atmet mit zwei
+#     Dreiecken und koppelt an das Zentrum der Welt.
+#     720 x 6 Woerter = 4320 - der Wort-Raum aus EML.md, Sektion 10.
+# ------------------------------------------------------------
+
+ORBITALE_ANZAHL = 720            # Adressraum: ein Ort je 0.5 Grad Farbe
+ORBITAL_GESCHWINDIGKEIT = 0.015  # Bahn-Geschwindigkeit der Traeger
+ORBITAL_KOPPLUNG = 0.02          # Gravitation des Weltzentrums
+ORBITAL_DECKUNG_TOLERANZ = 15.0  # Grad, in dem die Dreiecke deckungsgleich sind

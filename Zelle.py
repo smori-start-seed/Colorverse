@@ -41,6 +41,10 @@ class Zelle:
         # jeder Zelle; daraus regenerieren entlassene Zellen neue Zellen
         self.script = None
 
+        # Eigenes Orbital (Schicht 12) - die Farbe waehlt den Ort;
+        # hier wohnt nur die Adresse, das Orbitale-Feld traegt die Bahn
+        self.orbital = None
+
     def vergangenheit_ergaenzen(self, ereignis, wert=None):
         self.vergangenheit.append((ereignis, wert) if wert is not None else (ereignis,))
         if len(self.vergangenheit) > HUELLE_HISTORIE_TIEFE:

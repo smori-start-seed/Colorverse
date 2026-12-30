@@ -83,6 +83,10 @@ class Engine:
         # 7. Hexagon-Fluidity (Dynamische Nachbarschaften)
         self.hexagon_fluidity()
 
+        # 7.5 Orbitale atmen (Schicht 12) - genau einmal pro Schritt
+        if getattr(self, "orbitale", None):
+            self.orbitale.schritt(self)
+
         # 8. Optional: Wander-System
         # self.hexagon_wander()
 
