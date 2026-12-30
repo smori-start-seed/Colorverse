@@ -10,6 +10,7 @@ from MetaSphere import MetaSphere
 from UniverseNode import UniverseNode
 from engine import Engine
 from saturn_hexagon_core import SaturnHexagon
+from Orbitale import Orbitale
 
 
 # ============================================================
@@ -71,6 +72,12 @@ def build_world(engine: Engine):
 
     # Hexagon-Layout
     set_initial_hex_neighbors(engine.zellen)
+
+    # Schicht 12: die 720 Orbitale werden physisch - jede Zelle spricht
+    # ihr eigenes Orbital, die Farbe waehlt den Ort (0.5 Grad je Orbital)
+    engine.orbitale = Orbitale()
+    engine.orbitale.zuordnen_alle(engine.zellen)
+    print(f"[WELT] {engine.orbitale.bewohnte()} von {ORBITALE_ANZAHL} Orbitale bewohnt - die Farbe waehlt den Ort")
 
     # Ebene 2: Cluster
     engine.cluster = []

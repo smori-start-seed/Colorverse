@@ -39,7 +39,7 @@ Each level **aggregates** the properties of the level below it, and the **Saturn
 
 ```
 Colorverse/
-├── config.py              # Central configuration (Sektionen 1-19)
+├── config.py              # Central configuration (Sektionen 1-20)
 ├── farb_os.py             # Main entry point (FARB-OS loop)
 ├── saturings.py           # World construction (build_world)
 ├── engine.py              # Evolution engine (main loop)
@@ -50,6 +50,7 @@ Colorverse/
 ├── MetaSphere.py          # MetaSphere unit (Level 5)
 ├── UniverseNode.py        # UniverseNode (Level 6)
 ├── saturn_hexagon_core.py # Rule kernel (orbital mechanics)
+├── Orbitale.py            # Layer 12: 720 physical orbitals (color picks the place)
 ├── Gedaechtnis.py         # Memory (encrypted save/load)
 ├── Gate.py                # Consent gate (ledger + log)
 ├── Schatten.py            # Shadow tribunal (simulate before acting)

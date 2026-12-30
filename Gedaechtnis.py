@@ -181,4 +181,9 @@ def laden(engine):
             c.huelle.gefragt = h.get("gefragt", False)
             c.huelle.geaendert = h.get("geaendert", False)
             c.funktion = h.get("funktion", "huelle")
+
+    # Schicht 12: die Farbe ist mit dem Gedaechtnis gewandert - die
+    # Orbitale finden ihre Zellen wieder (die Farbe waehlt den Ort)
+    if getattr(engine, "orbitale", None):
+        engine.orbitale.zuordnen_alle(engine.zellen)
     return True
