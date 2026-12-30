@@ -79,6 +79,11 @@ def build_world(engine: Engine):
     engine.orbitale.zuordnen_alle(engine.zellen)
     print(f"[WELT] {engine.orbitale.bewohnte()} von {ORBITALE_ANZAHL} Orbitale bewohnt - die Farbe waehlt den Ort")
 
+    # Schicht 13: der Absatz wohnt in der Welt - Programme werden
+    # gespeichert (Wort -> Folge von Verben) und wandern mit dem
+    # Gedaechtnis. Die Welt traegt Sprache in sich.
+    engine.programme = {}
+
     # Ebene 2: Cluster
     engine.cluster = []
     if ENABLE_CLUSTER:
