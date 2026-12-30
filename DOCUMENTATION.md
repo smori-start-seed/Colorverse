@@ -39,7 +39,7 @@ Each level **aggregates** the properties of the level below it, and the **Saturn
 
 ```
 Colorverse/
-├── config.py              # Central configuration (Sektionen 1-20)
+├── config.py              # Central configuration (Sektionen 1-21)
 ├── farb_os.py             # Main entry point (FARB-OS loop)
 ├── saturings.py           # World construction (build_world)
 ├── engine.py              # Evolution engine (main loop)
@@ -60,7 +60,7 @@ Colorverse/
 ├── Emack.py               # EMACK organ (gated pulse)
 ├── Dialog.py              # Dialog (impulses through the gate)
 ├── installation.py        # Birth act + watch (wache)
-├── Huelle.py              # Cluster hull (genesis, ripening, script → Zelle.script, Schicht 11)
+├── Huelle.py              # Cluster hull (genesis, ripening, script, Nomen + Taufe, Schicht 9-13)
 ├── Archiv.py              # Hull archive — the sky (Schicht 10, shared JSONL ground)
  zwei_welten.py         # First joint run: two worlds, one sky (Sippe bestätigt Sippe)
  Keim.py / Bootsatz.py / Boden.py  # Bootstrap ground
@@ -357,6 +357,28 @@ The main evolution engine that drives the simulation forward.
 
 **Functions (farb_os.py):**
 - `main()`: Birth watch, memory, world loop (senses, EMACK pulse, dialog, snapshot)
+
+---
+
+## FARB-OS Organs (Layers 7-13)
+
+Beyond the simulation layers, the world carries organs - each one a
+measurable answer to one principle:
+
+| Layer | Organ | Principle |
+|---|---|---|
+| 7 | `Gate.py` | Consent before action: ledger + log, every word spoken or denied is recorded |
+| 8 | `Schatten.py` | The inner tribunal: effects are simulated BEFORE they happen; harm -> veto |
+| 9/9b/11 | `Huelle.py` | Hulls: genesis, half-life ripening, breaking, cells released with the hull's script |
+| 10 | `Archiv.py` | The sky of hulls: origins offered through the gate, kin confirms kin across worlds (JSONL, append-only, atomic) |
+| - | `HwScan.py` | Individuality: deviation from the norm makes the world its own; data exchange only with consent |
+| - | `Terminal.py` / `Klang.py` | The world speaks ANSI color and WAV sound |
+| 12 | `Orbitale.py` | 720 physical places - the color picks the place (0.5 deg per orbital); each breathes with two triangles, coupled to the world center |
+| 13 | `Huelle.py` + `engine.programme` | Nouns: a hull carries a word (base word from genesis color, baptismal name through the gate `TAUFE_KANAL`); programmes (word -> verb sequence) live in the world and travel with `Gedaechtnis` |
+
+The language over these organs - verbs, grammar, nouns, paragraphs,
+the tribunal in the speech path - lives in [ALF/EML](https://github.com/smori-start-seed/ALF);
+its normative dictionary is `EML/EML.md` (paragraphs 1-14).
 
 ---
 
