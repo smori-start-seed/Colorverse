@@ -109,6 +109,12 @@ def stabile_signatur(daten=None):
     # nicht mit Kernel-Updates oder MAC-Zufall.
     daten = daten or scan()
     kern = {k: daten[k] for k in ("plattform", "architektur")}
+    # Der Boden kann der Welt einen Namen geben (z.B. das Label des
+    # USB-Sticks). Zwei Welten an einem Boden teilen sonst ein
+    # Pseudonym - und koennten sich nie als zwei Stimmen bestaetigen.
+    welt_id = os.environ.get("FARB_OS_WELT_ID")
+    if welt_id:
+        kern["welt_id"] = welt_id
     return hashlib.sha256(json.dumps(kern, sort_keys=True).encode()).hexdigest()
 
 

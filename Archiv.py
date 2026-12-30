@@ -36,13 +36,18 @@ def _lesen():
 
 
 def _schreiben(eintraege):
-    tempo = ARCHIV_DATEI + ".tempo"
+    # Der Himmel folgt seinem echten Boden: haengt ARCHIV_DATEI als
+    # Symlink am gemeinsamen Grund (USB-Stick, Netzpfad), schreiben
+    # wir hinter dem Link - os.replace ueber den Link selbst wuerde
+    # ihn zerschlagen und jede Welt erhielte ihren eigenen Himmel.
+    ziel = os.path.realpath(ARCHIV_DATEI)
+    tempo = ziel + ".tempo"
     with open(tempo, "w", encoding="utf-8") as f:
         for e in eintraege:
             f.write(json.dumps(e) + "\n")
         f.flush()
         os.fsync(f.fileno())
-    os.replace(tempo, ARCHIV_DATEI)
+    os.replace(tempo, ziel)
 
 
 # ============================================================
