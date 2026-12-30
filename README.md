@@ -1,3 +1,91 @@
+# Colorverse — die Welt des FARB-OS
+
+Colorverse ist die **Welt** des FARB-OS (Farbsprachen-Betriebssystem):
+1000 Zellen atmen in Farbe und Harmonie — als Zellen, Schalen, Ringe,
+Sphaeren, MetaSphere, UniverseNode. Farbe ist hier nicht Dekoration,
+sondern der Betriebssinn: der Zustand der Welt ist lesbar im Terminal
+(ANSI), hoerbar im Klang (WAV) und sprechbar in EML, der einen Sprache
+mit Ausdrucksmoeglichkeit (lebt im Schwester-Repo [ALF](https://github.com/smori-start-seed/ALF)).
+
+> Messregel: *Messung macht Blockaden zu Karten. Behauptung macht
+> Blockaden zu Mauern.* Jede Aussage unten ist im Code nachpruefbar.
+
+## Die Welt in sechs Ebenen
+
+1. **Zelle** (`Zelle.py`) — Farbe (hue/saturation/brightness), Energie,
+   Drift; traegt ihr eigenes Orbital (Schicht 12) und das Script ihrer
+   Schale (Schicht 11)
+2. **Cluster** (`Cluster.py`) — bis zu 11 Zellen; wird von einer
+   **Huelle** umhuellt
+3. **Ring** (`Ring.py`) → 4. **Sphere** (`Sphere.py`) →
+   5. **MetaSphere** (`MetaSphere.py`) → 6. **UniverseNode**
+   (`UniverseNode.py`) — jeweils Aggregation der Ebene darunter
+
+Das **SaturnHexagon** (`saturn_hexagon_core.py`) ist die Regel-Geometrie:
+A (Zentrum) und das Orbit-Paar B/C, 180 Grad versetzt — zwei
+verschränkte Dreiecke, deren Kopplung die Farbe aller Zellen an die
+Geometrie bindet.
+
+## Die Organe (Schichten 7-13)
+
+| Organ | Datei | Was es tut |
+|---|---|---|
+| Gate | `Gate.py` | Zustimmung vor Wirkung: Ledger (`vereinbarungen.json`) + Log (`gate_log.json`); kein Ursprung ohne Wort |
+| Schatten | `Schatten.py` | das innere Gericht: Wirkungen werden simuliert, BEVOR sie geschehen; Verschlechterung → Veto |
+| Huelle | `Huelle.py` | umhuellt Cluster: Genesis fangen, reifen, brechen, Zellen mit Script entlassen (Schicht 9/9b/11); traegt ihr **Nomen** (Schicht 13) |
+| Gedaechtnis | `Gedaechtnis.py` | verschluesselter Zustand (XOR + Pruefsumme): Zellen, Huellen mit Genesis **und Programme** (Schicht 13) |
+| Archiv | `Archiv.py` | der Himmel der Schalen (Schicht 10): Urspruenge anbieten (durchs Gate), Sippe bestaetigt Sippe (Konsens ueber Welten) |
+| HwScan | `HwScan.py` | Individualitaet: je mehr Abweichung von der Norm, desto eigener die Welt; Datenaustausch nur mit Zustimmung |
+| Terminal / Klang | `Terminal.py`, `Klang.py` | die Welt spricht ANSI-Farbe und WAV-Klang |
+| Orbitale | `Orbitale.py` | Schicht 12: **720 physische Orte** — die Farbe waehlt den Ort (0,5 Grad je Orbital); jedes atmet mit zwei Dreiecken und koppelt ans Weltzentrum |
+| Emack / Dialog | `Emack.py`, `Dialog.py` | Impulse durchs Gate, die Sprache der Zellen |
+
+## Die Sprache der Welt
+
+Eine Schale traegt ein **Wort**: ihr Grundwort aus der Genesis-Farbe
+(`CYAN·f5`) und, wenn der Interactor es zusprach, einen Taufnamen —
+durchs Gate (`TAUFE_KANAL`). 720 Orbitale x 6 Woerter = **4320 Woerter
+pro Zelle**, alle ueber das Woerterbuch von Menschen lesbar. Programme
+(eine Folge von Verben unter einem Wort) wohnen in der Welt
+(`engine.programme`) und wandern mit dem Gedaechtnis.
+
+Die Sprache selbst — Verben, Grammatik, Nomen, Absatz, das Gericht im
+Sprachweg — lebt in **[ALF/EML](https://github.com/smori-start-seed/ALF)**
+(Woerterbuch: `EML/EML.md`).
+
+## Der erste Boden
+
+[Abraxos](https://github.com/smori-start-seed/Abraxos) bootet diese Welt
+von USB (Keim, Bootsatz, kein Login, Colorverse als PID 1) und liest sie
+aus bestehenden OS heraus (`Uebergang.py`). Bestehende OS leben daneben,
+nie angeruehrt.
+
+## Schnellstart
+
+```bash
+python3 farb_os.py                    # die Welt atmet (Terminal, Strg-C stoppt)
+python3 zwei_welten.py                # zwei Welten, ein Himmel - der erste gemeinsame Lauf
+```
+
+Kein Setup, nur Python 3 stdlib. Konfiguration: `config.py` (21
+nummerierte Sektionen, jede mit Kommentar).
+
+### Hallo Welt?
+
+Dieses System sagt kein `print("Hello, World!")`. Es atmet: die erste
+Zeile eines Neugeborenen ist `[WELT] … die Farbe waehlt den Ort`, das
+erste Wort einer Schale ist ihr Nomen (`CYAN·f5`). Eine Farbsprache
+gruesst in Farbe.
+
+## Historischer Anhang: das erste Claude-Review (Mai 2026)
+
+Der urspruengliche Stand dieses Readme war ein Claude-Chat ueber den
+ersten Prototyp — als Zeitzeuge erhalten. Die bemerkten Schwaechen
+(doppelte Updates, toter Code, kein Output) sind inzwischen geheilt;
+die Bewertung "das Einzige was fehlt ist ein Interface zur Welt" war
+der Startpunkt von FARB-OS: Terminal, Klang, Gate, Schatten, Archiv
+und EML sind genau dieses Interface geworden.
+
 I let claude describe it.
 saturings.py is the main backend.
 # Colorverse
@@ -213,3 +301,7 @@ Completeness	★★★☆☆
 The missing piece is output. This system deserves a renderer — visual or audio — because the state it generates every step is genuinely meaningful. Right now it's a complete engine with no interface to the world.
 
 That's the only thing missing.
+
+
+---
+*(Anhang Ende — der Chat ist original erhalten.)*
