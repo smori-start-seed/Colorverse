@@ -1,77 +1,70 @@
-# Colorverse
+# Colorverse — Die Welt des FARB-OS
 
-A multi-layered cellular automaton simulation with color as the primary state
-variable. A hierarchical world of cells, clusters, rings, spheres, and
-universes — with a consent-based gate and shadow simulation layer for
-controlling actions.
+> *1000 Zellen atmen in Farbe und Harmonie. Jede Zelle trägt ihr eigenes
+> Orbital, jede Hülle ihr eigenes Wort. Das Gate entscheidet, ob eine
+> Aktion die Harmonie der Welt erhält oder beschädigt.*
 
-## What it is
+---
 
-A **cellular automaton** where each cell carries color properties (hue,
-saturation, brightness), energy, and drift. Cells exist in a 6-level
-hierarchy. The simulation runs step by step, evolving cell states according
-to orbital mechanics rules.
-
-**Not** an AI system, **not** a neural network, **not** artificial life in the
-biological sense. It is a deterministic simulation with artistic and
-educational goals.
-
-## Architecture
-
-Six nested levels, each aggregating the one below:
+## Die Welt in sechs Ebenen
 
 ```
-UniverseNode (level 6)  — top-level container, global feedback
-MetaSphere  (level 5)   — aggregates Spheres
-Sphere      (level 4)   — aggregates Rings
-Ring        (level 3)   — aggregates Clusters
-Cluster     (level 2)   — groups of up to 11 cells
-Zelle       (level 1)   — atomic unit: hue, saturation, brightness, energy, drift
+UniverseNode (Ebene 6)  — oberste Hülle, globales Feedback
+MetaSphere  (Ebene 5)   — aggregiert Sphären
+Sphere      (Ebene 4)   — aggregiert Ringe
+Ring        (Ebene 3)   — aggregiert Cluster
+Cluster     (Ebene 2)   — bis zu 11 Zellen
+Zelle       (Ebene 1)   — atomare Einheit: Hue, Saturation, Brightness, Energy, Drift
 ```
 
-The **SaturnHexagon** rule kernel governs orbital mechanics that influence
-cell color evolution.
+Der **SaturnHexagon** ist der Regel-Kern: A (Zentrum) und das Orbit-Paar
+B/C, 180° versetzt — zwei verschränkte Dreiecke, deren Kopplung die Farbe
+aller Zellen an die Geometrie bindet.
 
-## Organs (layers 7–13)
+## Die Organe (Ebenen 7–13)
 
-Additional systems layered on top of the simulation:
+| Organ | Datei | Was es tut |
+|-------|-------|------------|
+| **Gate** | `Gate.py` | Das Tor: Consent-Ledger, Zweck-gebunden, mit Ablauf in Schritten |
+| **Schatten** | `Schatten.py` | Das innere Gericht: simuliert vor/nach, veto bei Harmonie-Verlust |
+| **Hülle** | `Huelle.py` | Umhüllt Cluster: Genesis, Reife, Bruch, Script der Schale |
+| **Gedächtnis** | `Gedaechtnis.py` | Verschlüsselter Zustand (XOR + Prüfsumme) |
+| **Archiv** | `Archiv.py` | Der Himmel der Schalen: Ursprünge, Konsens über Welten |
+| **HwScan** | `HwScan.py` | Anonymisierter Abdruck: quantisierte Buckets, keine MAC/Host |
+| **Terminal/Klang** | `Terminal.py`, `Klang.py` | Die Welt spricht ANSI-Farbe und WAV-Klang |
+| **Orbitale** | `Orbitale.py` | 720 physische Orte — die Farbe wählt den Ort |
+| **Emack/Dialog** | `Emack.py`, `Dialog.py` | Impulse durchs Gate, die Sprache der Zellen |
 
-| File | Purpose |
-|------|---------|
-| `Gate.py` | Consent ledger: actions require prior approval, logged with purpose and expiry |
-| `Schatten.py` | Shadow tribunal: simulates the world before/after a proposed change, vetoes if harmony degrades |
-| `Huelle.py` | Cluster hulls: wraps clusters, tracks lifecycle (genesis, maturity, break) |
-| `Gedaechtnis.py` | Encrypted state persistence (XOR + checksum) |
-| `Archiv.py` | Shared archive of world origins, consensus across worlds |
-| `HwScan.py` | Hardware fingerprinting for individuality |
-| `Terminal.py` / `Klang.py` | Output: ANSI color terminal and WAV audio |
-| `Orbitale.py` | 720 orbital positions; color selects position (0.5° per orbital) |
-| `Emack.py` / `Dialog.py` | Pulse and dialog organs |
+## Die Sprache der Welt
 
-## The language
+Jede Hülle trägt ein **Wort**: ihr Grundwort aus der Genesis-Farbe und,
+wenn der Interactor es zusprach, einen Taufnamen — durchs Gate.
+720 Orbitale × 6 Wörter = **4320 Wörter pro Zelle**.
 
-Each cluster hull carries a word derived from its genesis color. With
-720 orbitals × 6 words = 4320 possible words per cell. The actual language
-(verbs, grammar) is defined in [ALF/EML](../ALF).
+Die Sprache selbst — Verben, Grammatik, Nomen — lebt in
+[ALF/EML](../ALF).
 
-## Quick start
+## Die Technik darunter
+
+- **Deterministisch**: SHA256-basierte Noise-Funktionen, kein `random`
+- **Consent-Gate**: Ledger-basiert (`vereinbarungen.json`), Logging (`gate_log.json`)
+- **Shadow-Simulation**: Vorher/Nachher-Vergleich mit Veto-Mechanismus
+- **Privacy**: HwScan anonymisiert (quantisierte Buckets, keine Identifizierer)
+- **Python 3 stdlib only**, Konfiguration in `config.py`
+
+## Schnellstart
 
 ```bash
-python3 farb_os.py     # run the world (terminal, Ctrl-C to stop)
+python3 farb_os.py     # die Welt atmet (Terminal, Strg-C stoppt)
 ```
 
-Requires Python 3 (stdlib only). Configuration in `config.py`.
+## Beziehung zu anderen Repos
 
-## Relationship to other repos
+- **Abraxos**: Bootet diese Welt von USB als Betriebssystem
+- **ALF**: Liefert die EML-Sprachschicht für die Kommunikation mit dieser Welt
+- **Urasil_light**: Das Puls-/Agent-System, das auf diese Welt wirkt
 
-- **Abraxos**: Boots this world from USB as an operating system
-- **ALF**: Provides the EML language layer for communicating with this world
-- **Urasil_light**: The pulse/agent system that acts on this world
+---
 
-## Honest assessment
-
-This is a creative coding project — a cellular automaton with an intricate
-hierarchical architecture, a thoughtful consent framework, and artistic
-aspirations. The consent gate and shadow simulation are genuinely interesting
-from an AI safety perspective. The simulation itself is deterministic and
-not an AI system.
+*Messregel: Messung macht Blockaden zu Karten. Behauptung macht Blockaden
+zu Mauern. Jede Aussage oben ist im Code nachprüfbar.*
