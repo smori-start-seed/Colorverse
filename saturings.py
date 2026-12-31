@@ -1,5 +1,5 @@
 # saturings.py – Colorverse Evolution
-import random
+import hashlib
 import time
 from config import *
 from Zelle import Zelle
@@ -9,7 +9,7 @@ from Sphere import Sphere
 from MetaSphere import MetaSphere
 from UniverseNode import UniverseNode
 from engine import Engine
-from saturn_hexagon_core import SaturnHexagon
+from saturn_hexagon_core import SaturnHexagon, _deterministic_noise
 from Orbitale import Orbitale
 
 
@@ -52,15 +52,15 @@ class MicroHexagon:
 
 def build_world(engine: Engine):
 
-    # Ebene 1: Zellen
+    # Ebene 1: Zellen (deterministisch aus Index generiert)
     engine.zellen = [
         Zelle(
-            hue=random.uniform(0, 360),
-            saturation=random.uniform(0.3, 0.8),
-            brightness=random.uniform(0.3, 0.8),
-            energy=random.uniform(0.4, 1.0)
+            hue=_deterministic_noise(str(i), "hue") * 360,
+            saturation=0.3 + _deterministic_noise(str(i), "sat") * 0.5,
+            brightness=0.3 + _deterministic_noise(str(i), "bri") * 0.5,
+            energy=0.4 + _deterministic_noise(str(i), "ene") * 0.6
         )
-        for _ in range(WORLD_SIZE)
+        for i in range(WORLD_SIZE)
     ]
 
     # MicroHexagon zuweisen
