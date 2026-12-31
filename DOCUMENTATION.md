@@ -56,7 +56,7 @@ Colorverse/
 ├── Schatten.py            # Shadow tribunal (simulate before acting)
 ├── Terminal.py            # ANSI color rendering
 ├── Klang.py               # Audio rendering (WAV)
-├── HwScan.py              # Hardware scan / individuality
+├── HwScan.py              # Anonymized hardware scan / individuality (no MAC/host/kernel)
 ├── Emack.py               # EMACK organ (gated pulse)
 ├── Dialog.py              # Dialog (impulses through the gate)
 ├── installation.py        # Birth act + watch (wache)
@@ -312,7 +312,7 @@ The rule kernel that applies orbital mechanics to influence cell evolution.
 - `apply(z)`: Apply rules to a cell
 
 **Key Fixes:**
-- ✅ Reduced randomness (only minimal random for hue)
+- ✅ Fully deterministic (SHA256-based noise, no random)
 - ✅ More deterministic behavior
 - ✅ Energy now based on drift (self-regulation)
 
@@ -459,8 +459,8 @@ This optimized version fixes all critical bugs from the original code:
 **Fix:** Cluster.mutation() no longer overwrites neighbors. Only Engine.hexagon_fluidity() sets dynamic neighbors.
 
 ### 4. ✅ Excessive Randomness
-**Problem:** SaturnHexagon had too much randomness causing chaotic behavior.
-**Fix:** Reduced randomness to minimal levels. Most evolution is now deterministic.
+**Problem:** SaturnHexagon had randomness causing chaotic behavior.
+**Fix:** Fully deterministic — all randomness replaced with SHA256-based deterministic noise.
 
 ### 5. ✅ Harsh Failsafe
 **Problem:** Failsafe reset cells to 0, killing the simulation.
@@ -549,7 +549,7 @@ Expected: Mode switches between "sanft", "chaotisch", and "intelligent".
 ## 📈 Expected Behavior
 
 ### Normal Operation
-1. Cells start with random color/energy values
+1. Cells start with deterministic color/energy values (seeded by index)
 2. SaturnHexagon applies orbital mechanics to evolve colors
 3. Cells with high drift and energy become evolution seeds
 4. Seeds form clusters of 11 cells
@@ -618,7 +618,7 @@ This optimized version of **Colorverse** fixes all critical bugs and provides:
 ✅ **Hierarchical aggregation** (6 levels working correctly)
 ✅ **Dynamic neighbors** (hexagon fluidity)
 ✅ **Self-regulation** (Universe feedback)
-✅ **Deterministic behavior** (reduced randomness)
+✅ **Fully deterministic behavior** (SHA256-based noise)
 ✅ **Clean code** (no dead code, proper documentation)
 ✅ **Comprehensive debugging** (controlled output)
 
