@@ -1,7 +1,16 @@
 # saturn_hexagon_core.py
 import math
-import random
+import hashlib
 from config import *
+
+
+def _deterministic_noise(seed_str, salt=""):
+    """Deterministischer Pseudo-Zufallswert in [0, 1) aus String-Seed.
+    Ersetzt random.random() — dieselbe Eingabe liefert immer denselben Wert."""
+    h = hashlib.sha256(f"{seed_str}:{salt}".encode()).hexdigest()
+    return int(h[:8], 16) / 0xFFFFFFFF
+
+
 class SaturnHexagon:
     def __init__(self):
         # A = Zentrum (globaler Drift-Anker)
@@ -87,14 +96,15 @@ class SaturnHexagon:
         z.brightness += (saturn_bri - 0.5) * 0.05
 
         # -----------------------------------------------------
-        # 4. Energie driftet leicht
+        # 4. Energie driftet leicht (deterministisch)
         # -----------------------------------------------------
-        z.energy += (random.random() - 0.5) * 0.02
+        seed = f"{z.hue:.2f}:{z.energy:.3f}:{B['angle']:.4f}"
+        z.energy += (_deterministic_noise(seed, "energy") - 0.5) * 0.02
 
         # -----------------------------------------------------
-        # 5. leichte Chaos-Komponente
+        # 5. leichte Chaos-Komponente (deterministisch)
         # -----------------------------------------------------
-        z.hue += (random.random() - 0.5) * 1.5
-        z.saturation += (random.random() - 0.5) * 0.02
-        z.brightness += (random.random() - 0.5) * 0.02
+        z.hue += (_deterministic_noise(seed, "hue") - 0.5) * 1.5
+        z.saturation += (_deterministic_noise(seed, "sat") - 0.5) * 0.02
+        z.brightness += (_deterministic_noise(seed, "bri") - 0.5) * 0.02
 

@@ -1,12 +1,12 @@
-# HwScan.py – Der Abdruck der Maschine
-# Jede Hardware drueckt dem Colorverse ihren Stempel auf.
+# HwScan.py – Der Abdruck der Maschine (anonymisiert)
+# Sammelt nur aggregierte, nicht-identifizierende Hardware-Informationen.
+# Kein Hostname, keine MAC-Adresse, keine Kernel-Version.
 # Je staerker sie von der Norm abweicht, desto individueller wird die Welt.
 import hashlib
 import json
 import os
 import platform
 import shutil
-import uuid
 from config import *
 
 
@@ -17,15 +17,21 @@ from config import *
 NORM = {
     "plattform": "Linux",
     "architektur": "x86_64",
-    "host": "standardhost",
-    "prozessoren": 4,
-    "speicher": 16000,
-    "platte": 500000,
+    "prozessoren_bucket": 4,
+    "speicher_bucket": 16,
+    "platte_bucket": 500,
 }
 
 
+def _bucket(wert, schritte):
+    """Quantisiert einen Wert in Buckets für Privacy."""
+    if wert <= 0:
+        return -1
+    return max(1, round(wert / schritte))
+
+
 # ============================================================
-#  SCAN
+#  SCAN (anonymisiert)
 # ============================================================
 
 def scan():
@@ -33,24 +39,22 @@ def scan():
     try:
         seite = os.sysconf("SC_PAGE_SIZE")
         rahmen = os.sysconf("SC_PHYS_PAGES")
-        speicher = seite * rahmen / (1024 * 1024)
+        speicher_mb = seite * rahmen / (1024 * 1024)
     except (ValueError, OSError, AttributeError):
-        speicher = -1.0
+        speicher_mb = -1.0
 
     try:
-        platte = shutil.disk_usage(os.sep).total / (1024 * 1024)
+        platte_mb = shutil.disk_usage(os.sep).total / (1024 * 1024)
     except OSError:
-        platte = -1.0
+        platte_mb = -1.0
 
     return {
         "plattform": u.system or "unbekannt",
-        "kernel": u.release or "unbekannt",
         "architektur": u.machine or "unbekannt",
-        "host": u.node or "unbekannt",
-        "prozessoren": os.cpu_count() or -1,
-        "speicher": round(speicher),
-        "platte": round(platte),
-        "mac": uuid.getnode(),
+        # Quantisiert für Privacy — keine exakten Werte
+        "prozessoren_bucket": _bucket(os.cpu_count() or -1, 2),
+        "speicher_bucket": _bucket(speicher_mb / 1024, 4),  # in GB-Buckets
+        "platte_bucket": _bucket(platte_mb / 1024, 100),     # in 100GB-Buckets
     }
 
 
@@ -66,10 +70,12 @@ def abweichung(daten=None):
         abw += 0.10
     if daten["architektur"] != NORM["architektur"]:
         abw += 0.15
-    if daten["host"] != NORM["host"]:
-        abw += 0.20
 
-    for feld, gewicht in (("prozessoren", 0.25), ("speicher", 0.20), ("platte", 0.20)):
+    for feld, gewicht in (
+        ("prozessoren_bucket", 0.25),
+        ("speicher_bucket", 0.20),
+        ("platte_bucket", 0.20),
+    ):
         norm_wert = NORM[feld]
         wert = daten[feld]
         if wert > 0:
@@ -96,7 +102,7 @@ def user_hue():
 
 
 # ============================================================
-#  SIGNATUR & SAMEN
+#  SIGNATUR & SAMEN (anonymisiert)
 # ============================================================
 
 def signatur(daten=None):
@@ -106,12 +112,9 @@ def signatur(daten=None):
 
 def stabile_signatur(daten=None):
     # Nur der ruhige Kern: Plattform und Architektur aendern sich
-    # nicht mit Kernel-Updates oder MAC-Zufall.
+    # nicht mit Kernel-Updates.
     daten = daten or scan()
     kern = {k: daten[k] for k in ("plattform", "architektur")}
-    # Der Boden kann der Welt einen Namen geben (z.B. das Label des
-    # USB-Sticks). Zwei Welten an einem Boden teilen sonst ein
-    # Pseudonym - und koennten sich nie als zwei Stimmen bestaetigen.
     welt_id = os.environ.get("FARB_OS_WELT_ID")
     if welt_id:
         kern["welt_id"] = welt_id
@@ -119,7 +122,10 @@ def stabile_signatur(daten=None):
 
 
 def _kern(daten):
-    return {k: daten[k] for k in ("plattform", "kernel", "architektur", "prozessoren", "speicher", "platte", "mac")}
+    return {k: daten[k] for k in (
+        "plattform", "architektur", "prozessoren_bucket",
+        "speicher_bucket", "platte_bucket"
+    )}
 
 
 def samen(engine):
@@ -142,6 +148,6 @@ def samen(engine):
 if __name__ == "__main__":
     d = scan()
     for k, v in d.items():
-        print(f"{k:14}: {v}")
+        print(f"{k:20}: {v}")
     print("Abweichung    :", round(abweichung(d), 3))
     print("Signatur      :", signatur(d))
